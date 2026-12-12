@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jatin | BCA Student Portfolio</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial; margin: 0; background: #f4f4f9; scroll-behavior: smooth; }
+        header { background: linear-gradient(135deg, #111, #333); color: white; text-align: center; padding: 40px 20px; }
+        header img { width: 130px; height: 130px; border-radius: 50%; border: 4px solid white; object-fit: cover; }
+        nav { background: #000; padding: 14px; text-align: center; position: sticky; top: 0; }
+        nav a { color: white; margin: 0 12px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: #00D1FF; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 25px; margin: 25px auto; max-width: 850px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #111; border-left: 5px solid #007BFF; padding-left: 10px; }
+        .skills span { background: #eef; border: 1px solid #cce; padding: 8px 12px; border-radius: 20px; margin: 5px; display: inline-block; }
+        .project { border: 1px solid #eee; padding: 15px; border-radius: 10px; margin: 10px 0; background: #fafafa; }
+        .btn { display: inline-block; background: #E1306C; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin: 5px; font-weight: bold; }
+        .btn-blue { background: #007BFF; }
+        .btn-black { background: #111; }
+        input, textarea { width: 95%; padding: 10px; margin: 8px 0; border-radius: 5px; border: 1px solid #ccc; }
+        footer { background: #111; color: white; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="jatin.jpeg" alt="Jatin Photo">
+        <h1>JATIN SHARMA</h1>
+        <p>BCA 1st Year Student | Aspiring Software Developer | Delhi, India</p>
+        <p>Learning C, Python, Java & Web Development</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="about">
+            <h2>About Me</h2>
+            <p>Hello! My name is <b>Jatin</b>. I am from Delhi and I am a BCA 1st Year student. I love coding and building new websites. My goal is to become a skilled Software Developer.</p>
+            <p><b>Location:</b> Delhi, India | <b>Languages:</b> English, Hindi</p>
+        </div>
+
+        <div class="card" id="education">
+            <h2>Education</h2>
+            <p><b>BCA (Bachelor of Computer Applications)</b> - 2026-2029, CCS University
+            <p><b>12th Standard</b> - 2026- CBSE Board<br>78%
+        </div>
+
+        <div class="card" id="skills">
+            <h2>My Skills</h2>
+            <div class="skills">
+                <span>C Programming</span>
+                <span>Python</span>
+                <span>Java (Basic)</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>VS Code</span>
+                <span>Problem Solving</span>
+                <span>Logic Building</span>
+            </div>
+        </div>
+
+        <div class="card" id="projects">
+            <h2>My Projects</h2>
+            <div class="project">
+                <h3>1. Calculator in C</h3>
+                <p>A simple calculator built in C language that can perform addition, subtraction, multiplication, and division.</p>
+            </div>
+            <div class="project">
+                <h3>2. Student Record System - Python</h3>
+                <p>A Python program to store and manage student records.</p>
+            </div>
+            <div class="project">
+                <h3>3. Personal Portfolio Website</h3>
+                <p>This website you are viewing right now, created by me using HTML and CSS in Notepad.</p>
+            </div>
+        </div>
+
+        <div class="card" id="hobbies">
+            <h2>Hobbies & Interests</h2>
+            <ul>
+                <li>Coding and Learning New Technologies</li>
+                <li>Gaming</li>
+                <li>Listening to Music</li>
+                <li>Photo Editing</li>
+            </ul>
+        </div>
+
+        <div class="card" id="contact">
+            <h2>Contact Me</h2>
+            <p>Let's connect:</p>
+            <a class="btn" href="https://www.https://www.instagram.com/ur.jatinnnnnnnnn_?stkn=NGl0MDFuYWlicHNk" target="\_blank">Instagram</a>
+            <a class="btn btn-blue" href="https://github.com/YOUR_USERNAME" target="\_blank">GitHub</a>
+            <a class="btn btn-black" href="mailto:yourmail@gmail.com">Email Me</a>
+
+            <h3 style="margin-top:20px;">Send a Message</h3>
+            <form>
+                <input type="text" placeholder="Your Name">
+                <input type="email" placeholder="Your Email">
+                <textarea rows="4" placeholder="Your Message"></textarea>
+                <br>
+                <button class="btn btn-blue" type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Jatin Sharma | Designed by Me in Notepad</p>
+    </footer>
+</body>
+</html>
