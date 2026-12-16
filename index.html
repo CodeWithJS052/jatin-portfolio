@@ -43,6 +43,23 @@
         .skills span:hover { transform: translateY(-2px); background: #e1e8ff; }
         .project { border: 1px solid #eee; padding: 15px; border-radius: 10px; margin: 10px 0; background: #fafafa; transition: border-color .18s ease; }
         .project:hover { border-color: #b7caff; }
+        .certificate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .certificate-card { width: 100%; min-width: 0; padding: 12px; border: 1px solid #e6e9f2; border-radius: 12px; background: #fafbff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+        .certificate-card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(35, 67, 125, .12); }
+        .certificate-card:focus-visible { outline: 3px solid #315efb; outline-offset: 3px; }
+        .certificate-thumbnail { display: block; width: 100%; height: 128px; padding: 6px; border: 1px solid #d5def2; border-radius: 9px; background: #fff; object-fit: contain; }
+        .certificate-card h3 { margin: 12px 2px 3px; font-size: 1rem; }
+        .certificate-card p { margin: 0 2px 3px; color: #69758b; font-size: .84rem; }
+        .certificate-dialog { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; overflow: auto; background: rgba(12, 20, 38, .78); backdrop-filter: blur(3px); }
+        .certificate-dialog[hidden] { display: none; }
+        .certificate-dialog-panel { width: min(900px, 100%); max-height: 90vh; margin: auto; padding: 24px; overflow: auto; border-radius: 16px; background: #fff; box-shadow: 0 20px 70px rgba(0,0,0,.28); }
+        .certificate-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+        .certificate-dialog-header h2 { margin: 0; font-size: 1.35rem; }
+        .certificate-close { border: 0; border-radius: 8px; padding: 9px 13px; background: #111; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        .certificate-document { display: block; width: 100%; height: min(68vh, 700px); border: 1px solid #d8deea; background: #f5f7fb; object-fit: contain; }
+        .certificate-dialog-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; }
+        .certificate-dialog-actions a { color: #315efb; font-size: .9rem; font-weight: 700; text-decoration: none; }
+        .certificate-dialog-actions a:hover { text-decoration: underline; }
         .btn { display: inline-block; background: #E1306C; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin: 5px; font-weight: bold; transition: transform .18s ease, box-shadow .18s ease; }
         .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(0,0,0,.16); }
         .btn-blue { background: #007BFF; }
@@ -59,6 +76,11 @@
             h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
             h2 { font-size: 1.4rem; }
             .btn { padding: 10px 14px; }
+            .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .certificate-thumbnail { height: 120px; }
+            .certificate-dialog-panel { padding: 16px; }
+            .certificate-dialog-header h2 { font-size: 1.05rem; }
+            .certificate-document { height: 68vh; }
             footer { padding: 16px 12px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -79,6 +101,7 @@
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates &amp; Achievements</a>
         <a href="#hobbies">Hobbies</a>
         <a href="#contact">Contact</a>
     </nav>
@@ -126,6 +149,62 @@
             </div>
         </div>
 
+        <section class="card" id="certificates">
+            <h2>Certificates &amp; Achievements</h2>
+            <p>Browse my achievements by provider. Select any card to view the complete certificate.</p>
+            <h3>Microsoft Learn</h3>
+            <div class="certificate-grid">
+                <button class="certificate-card" type="button" aria-label="View Introduction to generative AI and agents certificate" data-certificate-name="Introduction to generative AI and agents" data-pdf="certificate-files/microsoft-generative-ai-agents.pdf" data-preview="certificate-files/preview-microsoft-generative-ai-agents.png" data-issued="November 26, 2026" data-verification-url="https://learn.microsoft.com/en-us/users/jatin-3793/achievements/print/hvnqex78">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-microsoft-generative-ai-agents.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Introduction to generative AI and agents</h3><p>November 26, 2026</p>
+                </button>
+                <button class="certificate-card" type="button" aria-label="View Introduction to AI concepts certificate" data-certificate-name="Introduction to AI concepts" data-pdf="certificate-files/microsoft-ai-concepts.pdf" data-preview="certificate-files/preview-microsoft-ai-concepts.png" data-issued="November 26, 2026" data-verification-url="https://learn.microsoft.com/en-us/users/jatin-3793/achievements/print/2sqllydv">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-microsoft-ai-concepts.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Introduction to AI concepts</h3><p>November 26, 2026</p>
+                </button>
+            </div>
+
+            <h3>IBM SkillsBuild</h3>
+            <div class="certificate-grid">
+                <button class="certificate-card" type="button" aria-label="View Web Development Fundamentals certificate" data-certificate-name="Web Development Fundamentals" data-pdf="certificate-files/ibm-web-development-fundamentals.pdf" data-preview="certificate-files/preview-ibm-web-development-fundamentals.png" data-issued="November 29, 2026" data-verification-url="https://www.credly.com/badges/dc3383c3-a0ea-4828-b460-c5763ba90e98">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-ibm-web-development-fundamentals.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Web Development Fundamentals</h3><p>November 29, 2026</p>
+                </button>
+                <button class="certificate-card" type="button" aria-label="View Web Development Basics certificate" data-certificate-name="Web Development Basics" data-pdf="certificate-files/ibm-web-development-basics.pdf" data-preview="certificate-files/preview-ibm-web-development-basics.png" data-issued="November 28, 2026">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-ibm-web-development-basics.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Web Development Basics</h3><p>November 28, 2026</p>
+                </button>
+                <button class="certificate-card" type="button" aria-label="View Getting Started with Data certificate" data-certificate-name="Getting Started with Data" data-pdf="certificate-files/ibm-getting-started-data.pdf" data-preview="certificate-files/preview-ibm-getting-started-data.png" data-issued="November 26, 2026" data-verification-url="https://www.credly.com/badges/84eeebd8-6060-49c3-9373-b21f2061ed4b">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-ibm-getting-started-data.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Getting Started with Data</h3><p>November 26, 2026</p>
+                </button>
+                <button class="certificate-card" type="button" aria-label="View Getting Started with Artificial Intelligence certificate" data-certificate-name="Getting Started with Artificial Intelligence" data-pdf="certificate-files/ibm-getting-started-ai.pdf" data-preview="certificate-files/preview-ibm-getting-started-ai.png" data-issued="October 13, 2026" data-verification-url="https://www.credly.com/badges/60c7b3e8-98e0-4040-bdc1-8f2d1152d540">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-ibm-getting-started-ai.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Getting Started with Artificial Intelligence</h3><p>October 13, 2026</p>
+                </button>
+            </div>
+
+            <h3>Claude Academy</h3>
+            <div class="certificate-grid">
+                <button class="certificate-card" type="button" aria-label="View Claude 101 badge" data-certificate-name="Claude 101" data-pdf="certificate-files/claude-101.pdf" data-preview="certificate-files/preview-claude-101.png" data-issued="November 28, 2026" data-verification-url="https://academy.claude.com/verify/8176fef1e296c0e3becf6b6b4f3e5848">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-claude-101.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Claude 101</h3><p>November 28, 2026</p>
+                </button>
+                <button class="certificate-card" type="button" aria-label="View Claude Code in action badge" data-certificate-name="Claude Code in action" data-pdf="certificate-files/claude-code-in-action.pdf" data-preview="certificate-files/preview-claude-code-in-action.png" data-issued="November 26, 2026" data-verification-url="https://academy.claude.com/verify/bd482f01c47b0e76789b4c2192ae8e06">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-claude-code-in-action.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Claude Code in action</h3><p>November 26, 2026</p>
+                </button>
+            </div>
+
+            <h3>Other</h3>
+            <div class="certificate-grid">
+                <button class="certificate-card" type="button" aria-label="View Optimize your campaign with Meta Advantage Plus certificate" data-certificate-name="Optimize your campaign with Meta Advantage+" data-pdf="certificate-files/meta-advantage-campaign.pdf" data-preview="certificate-files/preview-meta-advantage-campaign.png" data-issued="November 26, 2026">
+                    <img class="certificate-thumbnail" src="certificate-files/preview-meta-advantage-campaign.png" alt="" aria-hidden="true" loading="lazy">
+                    <h3>Optimize your campaign with Meta Advantage+</h3><p>November 26, 2026</p>
+                </button>
+            </div>
+        </section>
+
         <div class="card" id="hobbies">
             <h2>Hobbies & Interests</h2>
             <ul>
@@ -149,5 +228,69 @@
     <footer>
         <p>© 2026 Jatin Sharma | Designed by Me in Notepad</p>
     </footer>
+    <div class="certificate-dialog" id="certificate-dialog" role="dialog" aria-modal="true" aria-labelledby="certificate-dialog-title" hidden>
+        <div class="certificate-dialog-panel">
+            <div class="certificate-dialog-header">
+                <h2 id="certificate-dialog-title">Certificate preview</h2>
+                <button class="certificate-close" type="button">Close</button>
+            </div>
+            <img class="certificate-document" id="certificate-document" alt="Full certificate preview">
+            <div class="certificate-dialog-actions">
+                <a id="certificate-open-pdf" href="#" target="_blank" rel="noopener noreferrer">Open PDF separately ↗</a>
+                <a id="certificate-verification-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Verify certificate ↗</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        const certificateDialog = document.querySelector("#certificate-dialog");
+        const certificateTitle = document.querySelector("#certificate-dialog-title");
+        const certificateDocument = document.querySelector("#certificate-document");
+        const openCertificatePdf = document.querySelector("#certificate-open-pdf");
+        const verificationLink = document.querySelector("#certificate-verification-link");
+        const closeCertificateButton = document.querySelector(".certificate-close");
+        let certificateOpener;
+        const closeCertificateDialog = () => {
+            certificateDialog.hidden = true;
+            certificateDocument.src = "about:blank";
+            document.body.style.overflow = "";
+            certificateOpener.focus();
+        };
+        document.querySelectorAll(".certificate-card").forEach((card) => {
+            card.addEventListener("click", () => {
+                certificateOpener = card;
+                certificateTitle.textContent = card.dataset.certificateName;
+                certificateDocument.alt = `Full certificate preview for ${card.dataset.certificateName}`;
+                certificateDocument.src = card.dataset.preview;
+                openCertificatePdf.href = card.dataset.pdf;
+                verificationLink.hidden = !card.dataset.verificationUrl;
+                if (card.dataset.verificationUrl) verificationLink.href = card.dataset.verificationUrl;
+                document.body.style.overflow = "hidden";
+                certificateDialog.hidden = false;
+                closeCertificateButton.focus();
+            });
+        });
+        closeCertificateButton.addEventListener("click", closeCertificateDialog);
+        certificateDialog.addEventListener("click", (event) => {
+            if (event.target === certificateDialog) closeCertificateDialog();
+        });
+        certificateDialog.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeCertificateDialog();
+                return;
+            }
+            if (event.key === "Tab") {
+                const focusable = [...certificateDialog.querySelectorAll("button:not([disabled]), a[href]:not([hidden])")];
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+    </script>
 </body>
 </html>
