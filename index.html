@@ -87,13 +87,81 @@
             *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
         }
     </style>
+    <style>
+        :root { color-scheme: dark; }
+        html { scroll-padding-top: 84px; }
+        body { background: radial-gradient(ellipse at 82% 0%, #142e49 0, transparent 38%), #081421; color: #eaf2ff; }
+        header.hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 64px; max-width: 1160px; margin: auto; padding: 82px 28px 76px; background: transparent; text-align: left; }
+        .hero-copy { max-width: 660px; }
+        .hero-eyebrow { color: #6fe2c1; font-size: .78rem; font-weight: 800; letter-spacing: .16em; }
+        header.hero h1 { margin: 14px 0 18px; font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.06em; }
+        .hero-copy h1 span { color: #72e5c4; }
+        .hero-lead { max-width: 580px; color: #dce8f7; font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.65; }
+        .hero-subtitle { color: #9eb2ca; line-height: 1.6; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+        .hero-actions .btn { margin: 0; padding: 12px 18px; }
+        .btn { background: #72e5c4; color: #082018; border-radius: 9px; }
+        .btn-blue { background: #a9c8ff; color: #101e34; }
+        .btn-outline { border: 1px solid #49627c; background: transparent; color: #eaf2ff; }
+        .hero-visual { position: relative; justify-self: center; width: min(100%, 350px); }
+        .hero-visual::before { position: absolute; inset: 20px -16px -16px 16px; z-index: 0; border: 1px solid #41627e; border-radius: 30px; content: ""; }
+        .hero-visual img { position: relative; z-index: 1; display: block; width: 100%; height: 390px; border: 1px solid #45607b; border-radius: 26px; object-fit: cover; box-shadow: 0 24px 70px #0008; }
+        .hero-note { position: absolute; z-index: 2; right: -24px; bottom: 20px; padding: 12px 15px; border: 1px solid #2c465c; border-radius: 12px; background: #12253a; color: #eaf2ff; box-shadow: 0 12px 36px #0006; font-size: .88rem; font-weight: 700; }
+        .hero-note span { display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #72e5c4; }
+        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 18px; border-bottom: 1px solid #ffffff15; background: #081421eF; backdrop-filter: blur(14px); }
+        nav a { margin: 0; padding: 9px 12px; border-radius: 8px; color: #b6c8dc; font-size: .92rem; }
+        nav a:hover { background: #ffffff0d; color: #72e5c4; }
+        .container { max-width: 1160px; margin: auto; padding: 24px 28px 48px; }
+        .card { max-width: none; padding: 30px; border: 1px solid #ffffff12; border-radius: 20px; background: linear-gradient(145deg, #102137, #0d1b2d); box-shadow: 0 18px 48px #0002; }
+        h2 { color: #f0f5ff; border-left-color: #72e5c4; }
+        .card > p, .card li { color: #afc0d4; line-height: 1.75; }
+        .skills span { border-color: #2b465e; background: #142a40; color: #c9d9eb; }
+        .skills span:hover { background: #1b3850; }
+        .project { border-color: #263d54; background: #0c1929; }
+        .project:hover { border-color: #72e5c4; }
+        .project p { color: #aebfd2; line-height: 1.65; }
+        .certificate-card { border-color: #263e56; background: #0c1a2a; color: #eef4ff; }
+        .certificate-card p { color: #a5b8ce; }
+        .certificate-dialog { background: #030914d9; }
+        .certificate-dialog-panel { border: 1px solid #ffffff1a; background: #102137; color: #eef4ff; }
+        .certificate-dialog-header h2 { color: #eef4ff; }
+        .certificate-close { background: #1a3048; }
+        .certificate-dialog-actions a { color: #72e5c4; }
+        footer { border-top: 1px solid #ffffff12; background: #07111d; color: #9eb2c8; }
+        @media (max-width: 760px) {
+            header.hero { grid-template-columns: 1fr; gap: 34px; padding: 54px 22px 48px; text-align: center; }
+            .hero-copy { margin: auto; }
+            .hero-actions { justify-content: center; }
+            .hero-visual { grid-row: 1; width: min(60%, 230px); }
+            .hero-visual img { height: 240px; }
+            .hero-note { right: -18px; bottom: 12px; font-size: .76rem; }
+            .container { padding: 10px 14px 36px; }
+            .card { padding: 22px 18px; }
+            .certificate-dialog-panel { padding: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .hero-visual img, .hero-copy h1, .hero-copy p { animation: none; }
+            *, *::before, *::after { transition: none !important; }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <img src="jatin.jpeg" alt="Jatin Photo">
-        <h1>JATIN SHARMA</h1>
-        <p>BCA 1st Year Student | Aspiring Software Developer | Delhi, India</p>
-        <p>Learning C, Python, Java & Web Development</p>
+    <header class="hero">
+        <div class="hero-copy">
+            <p class="hero-eyebrow">BCA STUDENT · DELHI, INDIA</p>
+            <h1>Hi, I’m <span>Jatin Sharma.</span></h1>
+            <p class="hero-lead">I’m a first-year BCA student learning to build useful software and thoughtful web experiences.</p>
+            <p class="hero-subtitle">Currently learning C, Python, Java and web development.</p>
+            <div class="hero-actions">
+                <a class="btn" href="#projects">Explore my projects</a>
+                <a class="btn btn-outline" href="#contact">Get in touch</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="jatin.jpeg" alt="Jatin Sharma">
+            <div class="hero-note"><span></span>Learning by building</div>
+        </div>
     </header>
 
     <nav>
